@@ -1,0 +1,28 @@
+# https://github.com/dockur/windows
+
+services:
+  windows:
+    image: dockurr/windows
+    container_name: win-11
+
+    # https://github.com/dockur/windows?tab=readme-ov-file#how-do-i-pass-through-a-usb-device
+    environment:
+      ARGUMENTS: "-device usb-host,vendorid=0x05ac,productid=0x12a8"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+      - /dev/bus/usb
+
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 8006:8006
+      - 3389:3389/tcp
+      - 3389:3389/udp
+
+    # https://github.com/dockur/windows?tab=readme-ov-file#how-do-i-pass-through-a-usb-device
+    volumes:
+      - ./windows:/storage
+      - /home/admin-desuu/Downloads/uk-ua_windows_11_Tiny11_5in1_23h2_with_update_22635.3066._x64.iso:/boot.iso
+
+    stop_grace_period: 2m
